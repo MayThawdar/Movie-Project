@@ -1,4 +1,4 @@
-# Movie and Series Discovery App
+# MOVIQUE | Movie and Series Discovery App
 
 A web app for discovering movies and series. It uses React for the front end, PHP for the back end, MySQL for the watchlist, and data from the TMDB API.
 
