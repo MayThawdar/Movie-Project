@@ -1,0 +1,557 @@
+:root {
+  --bg: #0b0b0d;
+  --surface: #1f1f23;
+  --surface-hover: #28282d;
+  --border: #2f2f35;
+  --text: #f5f5f5;
+  --muted: #a1a1aa;
+  --accent: #e53945;
+  --accent-strong: #d32f3c; /* slightly darker red so white text is readable */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden; /* no sideways scroll */
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+/* ===== Navigation bar ===== */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.MOVIQUE {
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-link {
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;   /* no underline on the link */
+  display: inline-block;   /* same size as the buttons */
+  white-space: nowrap;     /* keep each word on one line */
+  flex-shrink: 0;          /* do not squeeze */
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.nav-link.active {
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent); /* red underline */
+}
+
+.header-search {
+  display: flex;
+  gap: 8px;
+  margin-left: auto; /* push to the right */
+}
+
+.header-search input {
+  width: 260px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.header-search input:focus {
+  outline: 2px solid var(--accent);
+}
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  width: 100vw;                  /* full screen width */
+  margin-left: calc(50% - 50vw); /* pull to the left edge */
+  margin-bottom: 32px;
+  height: 75vh;                  /* 75% of screen height */
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* line up the text with the content below */
+  padding: 80px max(24px, calc(50% - 616px)) 24px;
+  text-align: left;
+  color: white;
+  background: linear-gradient(transparent, var(--bg));
+}
+
+.hero-title {
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+
+.hero-rating {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* Show only 3 lines of the overview */
+.hero-overview {
+  max-width: 600px;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-button {
+  margin-top: 16px;          /* space above */
+  padding: 12px 24px;        /* size of the button */
+  border: none;              /* no border */
+  border-radius: 8px;        /* round corners */
+  background: var(--accent-strong); /* red */
+  color: white;
+  font-weight: 600;          /* bold text */
+  cursor: pointer;           /* hand icon */
+  text-decoration: none;
+  display: block;
+  width: fit-content;
+         
+}
+
+/* ===== Genre chips ===== */
+.chips {
+  display: flex;
+  flex-wrap: nowrap;      /* keep one line */
+  overflow-x: auto;       /* scroll sideways */
+  scrollbar-width: thin;  /* slim scroll bar */
+  gap: 8px;
+  padding-bottom: 8px;    /* room for scroll bar */
+  margin-bottom: 24px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.chip {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chip:hover {
+  background: var(--surface-hover);
+}
+
+.chip.active {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+/* ===== Poster grid ===== */
+.movie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 24px;
+}
+
+.movie-card {
+  position: relative;            /* needed for z-index */
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s;    /* grow smoothly */
+}
+
+.movie-card:hover {
+  transform: scale(1.07);        /* 7% bigger */
+  z-index: 1;                    /* stay on top */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6); /* shadow */
+}
+
+.movie-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.movie-card h3 {
+  margin: 12px 12px 4px;
+  font-size: 15px;
+}
+
+.movie-card p {
+  margin: 0 12px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.status {
+  color: var(--muted);
+}
+
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+
+  #root {
+    padding: 16px;             /* less side space */
+  }
+
+  .movie-list {
+    grid-template-columns: repeat(2, 1fr); /* 2 posters per row */
+    gap: 12px;                 /* smaller space */
+  }
+  
+  .header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header-search {
+    width: 100%;
+  }
+
+  .header-search input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero {
+    height: 320px;
+    min-height: 0;
+  }
+
+  .hero-content {
+    padding: 60px 16px 16px;
+  }
+
+  .hero-title {
+    font-size: 22px;
+  }
+
+  .nav {
+    width: 100%;           /* use the full line */
+    overflow-x: auto;      /* scroll sideways if too long */
+  }
+}
+
+.pagination {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 32px 0;
+}
+
+.pagination .dots {
+  align-self: center;
+  color: #888;
+}
+
+.pagination .chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ===== Detail page ===== */
+.detail {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Wide picture at the top that fades into the page background */
+.detail-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+}
+
+.detail-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.detail-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, var(--bg) 100%);
+}
+
+.detail-inner {
+  position: relative; /* sits above the backdrop */
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.detail-top {
+  display: flex;
+  gap: 32px;
+  margin-top: 32px;
+  align-items: flex-start;
+}
+
+.detail-poster {
+  width: 280px;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+}
+
+.detail-title {
+  font-size: 2.4rem;
+  margin: 0 0 8px;
+}
+
+.detail-meta {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.detail-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.detail-genre {
+  background: var(--accent);
+  color: #fff;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.detail-overview {
+  line-height: 1.7;
+  max-width: 640px;
+}
+
+.detail-heading {
+  margin: 48px 0 16px;
+}
+
+/* Trailer box: always 16:9, as wide as the page allows */
+.detail-trailer {
+  width: 100%;
+  max-width: 1000px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.7);
+}
+
+.detail-trailer iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Cast cards */
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.cast-card img,
+.cast-empty {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.cast-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cast-name {
+  margin: 8px 0 2px;
+  font-weight: 600;
+}
+
+.cast-role {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Phone: poster on top, info below */
+@media (max-width: 700px) {
+  .detail-top {
+    flex-direction: column;
+    align-items: center;
+  }
+  .detail-poster {
+    width: 200px;
+  }
+  .detail-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Panel: a dark box around Trailer and Cast */
+.detail-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 32px;
+}
+
+/* Small red bar on the left of each heading */
+.detail-panel .detail-heading {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.1;
+}
+
+/* Trailer fills the whole panel width */
+.detail-panel .detail-trailer {
+  max-width: none;
+}
+
+/* Round "Back" button, like iOS */
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 20px;
+  padding-bottom: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  color: white;
+  font-size: 30px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background: #D62F3B;
+}
+
+/* Short slogan above the overview */
+.detail-tagline {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-style: italic;
+  color: #E53945;
+}
+
+/* Card is a link, but we do not want link style */
+.movie-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== Watchlist button ===== */
+.watchlist-button {
+  margin-top: 16px;
+  padding: 12px 24px;
+  border: 2px solid var(--accent);   /* red outline */
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.watchlist-button.saved {
+  background: var(--accent-strong);  /* filled red when saved */
+  border-color: var(--accent-strong);
+}
+
+.watchlist-button:disabled {
+  opacity: 0.6;                      /* grey out while waiting */
+  cursor: default;
+}
+
+.watchlist-error {
+  margin: 8px 0 0;
+  color: var(--accent);
+}
+
+/* ===== Footer ===== */
+.footer {
+  margin-top: 48px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);  /* thin line on top */
+  text-align: center;
+  color: var(--muted);                  /* grey text */
+  font-size: 13px;
+}
+
+.footer-logo {
+  display: block;
+  height: 14px;                         /* small, smaller than our own LOGO */
+  margin: 0 auto 8px;                   /* centered */
+}
