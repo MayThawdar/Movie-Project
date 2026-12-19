@@ -29,7 +29,7 @@ Mobile view:
 - Pagination
 - Detail page with trailer, cast, rating, overview, release date and running time
 - Watchlist: add, view and remove titles (saved in MySQL)
-- Filters, search and page number are kept in the URL, so links can be shared and the Back button works
+- Filters, search and page number are kept in the URL, so a refresh keeps your place, links can be shared, and going back from a detail  page returns to the same list
 - Responsive layout for desktop and mobile
 
 ## Tech stack

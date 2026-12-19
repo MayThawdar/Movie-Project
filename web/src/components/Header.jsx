@@ -1,8 +1,5 @@
 import { Link } from 'react-router'
 
-// Change the app name here later
-const MOVIQUE = 'LOGO'
-
 function Header({
   type,
   changeType,

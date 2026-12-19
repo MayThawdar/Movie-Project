@@ -20,7 +20,7 @@ if ($type !== 'movie' && $type !== 'tv') {
 }
 
 // The search words must not be empty or too long
-if ($query === '' || strlen($query) > 100) {
+if ($query === '' || mb_strlen($query) > 100) {
     http_response_code(400);
     echo json_encode(['error' => 'q is required (max 100 characters)']);
     exit;
